@@ -28,6 +28,12 @@ Ext.define('Packt.Application', {
     extend: 'Ext.app.Application',
     
     name: 'Packt',
+    
+    requires: [
+        'Packt.overrides.tree.ColumnOverride'
+    ],
+    
+    glyphFontFamily: 'FontAwesome',
 
     stores: [
         // TODO: add global / shared stores here
@@ -35,6 +41,11 @@ Ext.define('Packt.Application', {
 
     views: [
         'login.Login'
+    ],
+    
+    controllers: [
+        'Menu',
+        'StaticData'
     ],
     
     launch: function () {
@@ -46,7 +57,7 @@ Ext.define('Packt.Application', {
 
 
             me.splashscreen.fadeOut({
-                duration: 1000,
+                duration: 10,
                 remove: true,
                 listeners: {
                     afteranimate: function(el, startTime, eOpts) {
@@ -66,7 +77,7 @@ Ext.define('Packt.Application', {
 
         });
 
-        task.delay(2000);
+        task.delay(10);
     },
 
     init: function() {

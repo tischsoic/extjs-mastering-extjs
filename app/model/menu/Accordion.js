@@ -1,21 +1,23 @@
 Ext.define('Packt.model.menu.Accordion', {
-	extend: 'Ext.data.Model',
-
-	fields: [
-		{
-			name: 'id', type: 'int'
-		},
-		{
-			name: 'text'
-		},
-		{
-			name: 'iconCls'
-		}
-	],
-
-	hasMany: {
-		model: 'Packt.model.menu.TreeNode',
-		foreignKey: 'parent_id',
-		name: 'items'
-	}
+    extend: 'Ext.data.Model',
+    requires: [
+        'Packt.model.menu.TreeNode'
+    ],
+    fields: [
+        {
+            name: 'id'
+        },
+        {
+            name: 'text'
+        },
+        {
+            name: 'iconCls'
+        }
+    ],
+    hasMany: {
+        model: 'Packt.model.menu.TreeNode',
+        foreignKey: 'menu_id',
+//        associationKey: 'items',
+        name: 'items'
+    }
 });

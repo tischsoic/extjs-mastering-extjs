@@ -9,8 +9,8 @@ Ext.define('Packt.view.login.LoginController', {
 		'Packt.util.SessionMonitor'
 	],
 
-	onTextFieldSpecialKey: function(field, e, options) {},
-	onTextFieldKeyPress: function(field, e, options){ },
+//	onTextFieldSpecialKey: function(field, e, options) {},
+//	onTextFieldKeyPress: function(field, e, options){ },
 	onButtonClickCancel: function(button, e, options){
 		this.lookupReference('form').reset();
 	},

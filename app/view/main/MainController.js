@@ -30,13 +30,13 @@ Ext.define('Packt.view.main.MainController', {
     },
 
     onLogoutSuccess: function(conn, response, options, eOpts) {
-        var result = Packt.util.Util.decodeJSON(conn.response);
-
+        var result = Packt.util.Util.decodeJSON(conn.responseText);
         if(result.success) {
+            console.log('blah');
             this.getView().destroy();
             window.location.reload();
         } else {
-            Pack.util.Util.showErrorMsg(result.msg);
+            Packt.util.Util.showErrorMsg(result.msg);
         }
     }
 });
